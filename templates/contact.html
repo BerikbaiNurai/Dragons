@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="catalog" style="grid-template-columns: 1fr;">
+  <div class="card">
+    <div class="card-body">
+      <h2>Контакты</h2>
+      <p class="muted">Оставьте телефон или Instagram, и мы свяжемся с вами.</p>
+      <form class="contact-form">
+        <div style="display:grid; gap:10px; max-width:420px;">
+          <input placeholder="Ваше имя" />
+          <input placeholder="Телефон или Instagram" />
+          <button class="btn" type="button">Отправить</button>
+        </div>
+      </form>
+      <hr style="margin:16px 0; border: none; border-top:1px solid #e5e7eb;" />
+      <p class="muted">Телефон: +7 777 000 00 00</p>
+      <p class="muted">Instagram: @moon.top.master</p>
+      <p class="muted">Адрес: Алматы, Казахстан</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+
+

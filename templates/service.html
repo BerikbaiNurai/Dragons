@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="service">
+  <div class="service-header">
+    <img class="avatar" src="{{ master.avatar }}" alt="avatar" />
+    <div>
+      <h2>{{ master.name }}</h2>
+      <div class="muted">{{ master.role }}</div>
+      <div class="muted">Телефон: {{ master.phone }}</div>
+      <div class="muted">Instagram: {{ master.insta }}</div>
+    </div>
+  </div>
+
+  <h3>Работы</h3>
+  <div class="thumbs">
+    {% for w in works %}
+    <img src="{{ w }}" alt="work" />
+    {% endfor %}
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px;justify-content:space-between;">
+    <a class="btn" href="/catalog">← Назад в каталог</a>
+    <h3>Стили</h3>
+  </div>
+  <div class="grid">
+    {% for s in styles %}
+    <article class="card small">
+      <img src="{{ service.image }}" alt="{{ s.name }}" />
+      <div class="card-body">
+        <div class="row">
+          <strong>{{ s.name }}</strong>
+          <span class="price">₸{{ '{:,.0f}'.format(s.price) }}</span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <h3>Записаться на услугу</h3>
+  <p class="muted" style="margin:-8px 0 12px 0;">{{ service.title }} — {{ request.app.extra_description if false else '' }}</p>
+  <form method="post" action="/book" class="card" style="padding:12px;max-width:520px;">
+    <input type="hidden" name="service_id" value="{{ service.id }}" />
+    <div style="display:grid;gap:10px;">
+      <input name="full_name" placeholder="ФИО" required />
+      <input name="phone" placeholder="Телефон" required />
+      <select name="time_slot" required>
+        <option value="">Выберите время</option>
+        <option>10:00</option>
+        <option>12:00</option>
+        <option>14:00</option>
+        <option>16:00</option>
+      </select>
+      <button class="btn" type="submit">Подтвердить запись</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+
